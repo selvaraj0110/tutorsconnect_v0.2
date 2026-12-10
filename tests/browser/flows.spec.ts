@@ -26,7 +26,7 @@ async function capture(page: Page, name: string) {
 }
 
 async function switchRole(page: Page, id: string) {
-  await button(page, 'Demo mode').click()
+  await page.getByRole('banner').getByRole('button', { name: 'Demo mode', exact: true }).click()
   await dialog(page).getByLabel('All demo accounts').selectOption(id)
   await dialog(page).getByRole('button', { name: 'Continue', exact: true }).click()
   await expect(page).toHaveURL(/\/dashboard$/)
